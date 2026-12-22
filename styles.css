@@ -1,0 +1,376 @@
+/* Alb cu albastru; în modul întunecat negru, gri și albastru închis. */
+/* Culoarea principală: utilizatorul alege doar nuanța (--hue). Luminozitatea e fixă, ca textul să se citească mereu. */
+:root {
+  --hue: 263; --chroma: 1;
+  --spring: cubic-bezier(.3, 1.35, .5, 1); --smooth: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light;
+  --bg: #fff; --card: oklch(0.968 calc(0.01 * var(--chroma)) var(--hue)); --field: #fff; --ink: #0c1b33; --soft: #52627a; --line: oklch(0.905 calc(0.02 * var(--chroma)) var(--hue));
+  --blue: oklch(0.49 calc(0.2 * var(--chroma)) var(--hue)); --on-blue: #fff; --link: oklch(.47 calc(0.2 * var(--chroma)) var(--hue)); --track: oklch(0.905 calc(0.032 * var(--chroma)) var(--hue)); --bar: oklch(0.8 calc(0.08 * var(--chroma)) var(--hue)); --bar-on: oklch(0.49 calc(0.2 * var(--chroma)) var(--hue)); --focus: oklch(0.7 calc(0.15 * var(--chroma)) var(--hue));
+  --glass: rgb(255 255 255 / .62); --sheet: rgb(255 255 255 / .84);
+  --shine: rgb(255 255 255 / .95); --rim: rgb(12 27 51 / .1); --pick: oklch(0.49 calc(0.2 * var(--chroma)) var(--hue) / .13); --shade: rgb(12 27 51 / .16);
+  --alarm: #d3201f; --red: #ab1f17;
+  /* Mâncare, Transport, Benzină, Ieșiri, Haine, Casă, Facturi, Sănătate, Cadouri, Altele */
+  --c0: #ffab94; --c1: #a9c6ff; --c2: #ffc07a; --c3: #d0b8ff; --c4: #ffb3d1; --c5: #ffd24a; --c6: #93dfec; --c7: #9be3c4; --c8: #cfe67a; --c9: #d3dcea; --b-ink: #0c1b33;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #0b0c0e; --card: #17191d; --field: #1f2227; --ink: #eef0f3; --soft: #a3a9b4; --line: #2d3138;
+  --blue: oklch(0.405 calc(0.155 * var(--chroma)) var(--hue)); --on-blue: #fff; --link: oklch(0.78 calc(0.11 * var(--chroma)) var(--hue)); --track: #2d3138; --bar: oklch(0.41 calc(0.1 * var(--chroma)) var(--hue)); --bar-on: oklch(0.73 calc(0.14 * var(--chroma)) var(--hue)); --focus: oklch(0.7 calc(0.15 * var(--chroma)) var(--hue));
+  --glass: rgb(38 42 50 / .6); --sheet: rgb(20 22 26 / .86);
+  --shine: rgb(255 255 255 / .26); --rim: rgb(255 255 255 / .12); --pick: rgb(255 255 255 / .13); --shade: rgb(0 0 0 / .5);
+  --alarm: #b3191b; --red: #ff9c94;
+  /* Mâncare, Transport, Benzină, Ieșiri, Haine, Casă, Facturi, Sănătate, Cadouri, Altele */
+  --c0: #6e2f22; --c1: #1f3f86; --c2: #6b4214; --c3: #47307a; --c4: #6b2748; --c5: #5c4a0d; --c6: #135261; --c7: #17523c; --c8: #47561a; --c9: #363b45; --b-ink: #f2f4f7;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 480px; margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
+}
+h1 { font-size: 28px; margin: 0 0 16px; }
+h2 { font-size: 19px; margin: 0; }
+p { margin: 0 0 12px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.soft { color: var(--soft); font-size: 15px; }
+.red { color: var(--red); }
+.num, .row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.hero { background: var(--blue); color: var(--on-blue); border-radius: 26px; padding: 22px; }
+.hero.over { background: var(--alarm); color: #fff; }
+.warn { width: 24px; height: 24px; margin-right: 8px; vertical-align: -5px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.hero .big { font-size: 88px; line-height: 1; font-weight: 800; letter-spacing: -4px; margin-top: 26px; font-variant-numeric: tabular-nums; }
+.hero .big.long { font-size: 60px; letter-spacing: -2px; }
+.hero .big small { font-size: 24px; letter-spacing: 0; font-weight: 600; margin-left: 8px; }
+.hero p { margin: 8px 0 0; }
+.until { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .28); }
+.until b { font-size: 20px; font-variant-numeric: tabular-nums; }
+
+/* Comutatorul De plătit / Plătite */
+.seg { position: relative; display: grid; grid-template-columns: repeat(var(--of, 2), minmax(0, 1fr)); padding: 5px; border-radius: 22px; background: var(--card); margin-bottom: 10px; }
+.seg button { position: relative; min-height: 56px; border-radius: 17px; font-size: 15px; color: var(--soft); }
+/* Capsula aleasă; slideSeg() din app.js o face să alunece. */
+.seg::before { content: ''; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / var(--of, 2)); border-radius: 17px; background: var(--blue); translate: calc(var(--i, 0) * 100%) 0; }
+.seg b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.seg [aria-pressed=true] { color: var(--on-blue); }
+.seg.small button { min-height: 44px; font-weight: 600; }
+.hint { margin: 10px 0 0; }
+
+/* Blocuri: suprafața crește odată cu suma. */
+.blocks { display: flex; gap: 6px; height: 250px; }
+.blocks div.split { display: flex; gap: 6px; min-width: 0; min-height: 0; flex-basis: 0; }
+.split.col { flex-direction: column; }
+.block {
+  flex-basis: 0; min-width: 0; min-height: 0; overflow: hidden; border-radius: 18px; padding: 10px 12px; text-align: left;
+  display: flex; flex-direction: column; justify-content: space-between; color: var(--b-ink); font-size: 15px; line-height: 1.25;
+}
+.block span { overflow: hidden; text-overflow: ellipsis; }
+.block small { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.block b { font-size: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.block.first b { font-size: 28px; }
+.blocks + .list { margin-top: 6px; }
+
+section { margin-top: 28px; }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; min-height: 44px; }
+.link { color: var(--link); font-weight: 600; min-height: 44px; padding: 0 4px; }
+.list { background: var(--card); border-radius: 16px; overflow: hidden; }
+.row {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  width: 100%; min-height: 56px; padding: 9px 16px; text-align: left;
+}
+.row + .row { border-top: 1px solid var(--line); }
+.row span { min-width: 0; overflow-wrap: anywhere; }
+.row small { display: block; color: var(--soft); font-size: 14px; }
+.bar { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; margin-top: 7px; }
+.bar i { display: block; height: 100%; background: var(--link); border-radius: 4px; }
+.grow { flex: 1; }
+.empty { background: var(--card); border-radius: 16px; padding: 16px; color: var(--soft); }
+
+.primary {
+  display: block; width: 100%; min-height: 54px; border-radius: 16px;
+  background: var(--blue); color: var(--on-blue); font-weight: 700;
+}
+.second { display: block; width: 100%; min-height: 50px; border-radius: 16px; border: 1px solid var(--line); margin-top: 10px; font-weight: 600; }
+#tabs {
+  --side: max(6px, calc(50vw - 234px));
+  position: fixed; inset: auto 0 0; display: flex; border-radius: 26px 26px 0 0;
+  padding: 6px var(--side) calc(6px + env(safe-area-inset-bottom));
+}
+#tabs { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#tabrow { flex: 1; min-width: 0; display: flex; --cut: linear-gradient(90deg, #000 var(--from, 0px), transparent var(--from, 0px) var(--to, 0px), #000 var(--to, 0px)); -webkit-mask: var(--cut); mask: var(--cut); }
+#tabs button { flex: 1 1 0; min-width: 0; min-height: 52px; font-size: 15px; border-radius: 22px; }
+#tabs button:focus-visible { outline-offset: -3px; }
+/* Lentila de sticlă care alunecă peste file. app.js îi dă locul și mărimea; --lift e 0 când stă și 1 când e ridicată.
+   Înăuntru are o copie a numelor, puțin mărită; dedesubt, numele adevărate sunt decupate. */
+#lens { position: absolute; top: 0; left: 0; overflow: hidden; border-radius: 99px; pointer-events: none; will-change: transform, width, height; contain: strict;
+  box-shadow: 0 calc(var(--lift) * 8px) calc(var(--lift) * 22px) rgb(0 0 0 / calc(var(--lift) * .2)); }
+#lens::before, #lens::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+#lens::before { background: var(--pick); opacity: calc(1 - var(--lift) * .72); }
+#lens::after { opacity: var(--lift);
+  background: radial-gradient(120% 90% at 50% -25%, rgb(255 255 255 / .34), transparent 60%);
+  box-shadow: inset 0 0 0 1px var(--rim), inset 1px 1.5px 1px var(--shine), inset -1px -1.5px 1px var(--shine), inset 7px 0 10px -7px oklch(.7 .13 200 / .55), inset -7px 0 10px -7px oklch(.7 .15 330 / .45), inset 0 -8px 12px -9px var(--shade); }
+#lens div { position: absolute; top: 0; left: 0; display: flex; }
+#lens span { flex: 1 1 0; min-width: 0; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: color-mix(in oklab, var(--link) calc(var(--lift) * 100%), var(--ink)); }
+
+/* Sticlă: transparență, blur și o reflexie pe margine. Doar pe ce plutește deasupra conținutului. */
+#tabs, dialog, #menu {
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--rim);
+  box-shadow: inset 0 1px 1px var(--shine), inset 0 -1px 1px var(--rim), 0 8px 28px var(--shade);
+}
+#tabs { background: var(--glass); border-width: 1px 0 0; }
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme] { --glass: var(--card); --sheet: var(--bg); }
+}
+/* Sticla oprită din Setări: suprafețe pline, fără reflexii */
+:root[data-glass=off] { --glass: var(--card); --sheet: var(--bg); }
+[data-glass=off] :is(#tabs, dialog, #menu) { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 8px 28px var(--shade); }
+[data-glass=off] #tabs { box-shadow: none; }
+/* Butoanele rotunde și capsulele: sticlă colorată, cu lumină sus și pe margini */
+[data-glass=on] .plus, [data-glass=on] .done, [data-glass=on] .seg::before {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), inset 1px 1.5px 1px rgb(255 255 255 / .5), inset -1px -1.5px 1px rgb(255 255 255 / .28), inset 0 -8px 12px -8px rgb(0 0 0 / .28), 0 4px 14px var(--shade);
+}
+[data-glass=on] .burger {
+  background: radial-gradient(120% 90% at 50% -25%, var(--shine), transparent 60%), var(--glass);
+  box-shadow: inset 0 0 0 1px var(--rim), inset 1px 1.5px 1px var(--shine), inset -1px -1.5px 1px var(--shine), 0 4px 14px var(--shade);
+}
+[data-theme=dark][data-glass=on] .burger { background: var(--glass); }
+[data-glass=on] .seg { box-shadow: inset 0 1px 3px var(--shade); }
+
+dialog {
+  color: var(--ink); background: var(--sheet); padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  width: 100%; max-width: 480px; max-height: 92dvh; margin: auto auto 0; border-radius: 32px 32px 0 0; overflow-y: auto;
+}
+dialog::backdrop { background: rgb(0 0 0 / .28); }
+@media (min-width: 600px) { dialog { margin: auto; border-radius: 22px; } }
+label, .label { display: block; font-size: 15px; color: var(--soft); margin: 14px 0 5px; }
+input:not([type=checkbox], [type=radio]), select {
+  width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--field); color: var(--ink); appearance: none;
+}
+input.amount { font-size: 34px; font-weight: 700; height: 66px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* Setări: pictograme colorate, săgeți și paginile din interior */
+.tile { flex: none; width: 38px; height: 38px; border-radius: 11px; color: var(--b-ink); display: grid; place-items: center; }
+.tile svg, .go, .back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.row:has(.tile) { justify-content: flex-start; }
+.row:has(.tile) span { flex: 1; }
+.go { flex: none; width: 20px; height: 20px; color: var(--soft); }
+.top.sub { justify-content: flex-start; }
+.top.sub + section { margin-top: 0; }
+.faq details + details { border-top: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 16px; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq .go { transition: transform .3s var(--spring); }
+.faq [open] .go { transform: rotate(90deg); }
+.faq p { margin: 0; padding: 0 16px 16px; color: var(--soft); }
+.faq [open] p { animation: rise .35s var(--smooth); }
+.about { text-align: center; }
+.about .welcome { margin: 24px auto; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; margin: 14px 0 0; padding: 10px 16px; border-radius: 18px; background: var(--card); color: var(--ink); font-size: 17px; }
+.switch small { display: block; color: var(--soft); font-size: 14px; }
+.switch input { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 62px; height: 32px; margin: 0; border-radius: 16px; background: var(--soft); transition: background .3s; }
+.switch input:checked { background: var(--blue); }
+.switch input::before { content: ''; position: absolute; top: 3px; left: 3px; width: 34px; height: 26px; border-radius: 13px; background: #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .3); transition: translate .4s var(--spring), scale .25s; }
+.switch input:checked::before { translate: 22px 0; }
+[data-glass=on] .switch input:active::before { scale: 1.25; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 8px 0 0; color: var(--ink); font-size: 17px; }
+.check input { width: 22px; height: 22px; accent-color: var(--blue); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { margin: 0; color: var(--ink); }
+.chips input { position: absolute; opacity: 0; }
+.chips span, .chips button { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
+.chips input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.chips input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.person { display: grid; grid-template-columns: 1fr 100px 44px; gap: 8px; margin-top: 8px; }
+.error { color: var(--red); min-height: 24px; margin: 10px 0 4px; }
+.months { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.months button { width: 48px; height: 48px; font-size: 26px; }
+.months button:disabled { opacity: .25; }
+#toast {
+  position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: var(--ink); color: var(--bg); border-radius: 12px; padding: 12px 18px; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+#toast.on { opacity: 1; }
+.dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 9px; vertical-align: -1px; }
+.facts { margin: 0 0 4px; }
+
+/* Grafic și statistici */
+.chart { background: var(--card); border-radius: 22px; padding: 16px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.readout { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.readout span { color: var(--soft); font-size: 15px; }
+.readout b { font-size: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars, .ticks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
+.bars { height: 130px; margin-top: 14px; border-bottom: 1px solid var(--line); }
+.bars > div { display: flex; align-items: flex-end; justify-content: center; }
+.bars i { display: block; width: 100%; max-width: 24px; background: var(--bar); border-radius: 4px 4px 0 0; transform-origin: bottom; transition: background .15s; }
+.bars.wide i { max-width: 36px; }
+.bars .on i { background: var(--bar-on); }
+.ticks { margin-top: 6px; color: var(--soft); font-size: 13px; }
+.ticks span { white-space: nowrap; }
+.ticks.wide span { text-align: center; }
+.total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.total b { font-size: 26px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.total ~ .readout b { font-size: 17px; }
+.chart > p { margin: 12px 0 0; font-size: 15px; }
+
+/* Inelul pe categorii */
+.ring { background: var(--card); border-radius: 22px; padding: 18px 16px 8px; }
+.donut { position: relative; width: min(210px, 62vw); margin: 0 auto 12px; }
+.donut svg { display: block; transform: rotate(-90deg); }
+.donut circle { fill: none; stroke-width: 15; cursor: pointer; pointer-events: stroke; }
+.donut div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; pointer-events: none; }
+.donut b { font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.donut span { color: var(--soft); font-size: 15px; }
+.key { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; text-align: left; }
+.key + .key { border-top: 1px solid var(--line); }
+.key i { flex: none; width: 14px; height: 14px; border-radius: 4px; }
+.key span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.key small { color: var(--soft); font-size: 15px; }
+.key b { min-width: 84px; text-align: right; font-variant-numeric: tabular-nums; }
+.enter .donut circle { animation: slice .7s calc(var(--n) * 70ms + 80ms) var(--smooth) backwards; }
+@keyframes slice { from { stroke-dasharray: 0 100; } }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.stat { background: var(--card); border-radius: 18px; padding: 13px 14px; min-width: 0; }
+.stat:last-child { grid-column: 1 / -1; }
+.stat span, .stat small { display: block; color: var(--soft); font-size: 14px; }
+.stat b { display: block; font-size: 20px; margin: 2px 0; }
+
+/* Bara de sus și meniul cu trei linii */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; min-height: 48px; }
+.top h1 { margin: 0; font-size: 26px; line-height: 1.2; }
+.top h1::first-letter { text-transform: uppercase; }
+.top + .sec, .top + .soft + .sec { margin-top: 0; }
+.sec h3 { font-size: 16px; margin: 18px 0 8px; }
+.sec h3:first-child { margin-top: 0; }
+.gap { margin-top: 10px; }
+.tools { display: flex; gap: 10px; flex: none; }
+.plus { position: relative; width: 48px; height: 48px; border-radius: 50%; background: var(--blue); transition: transform .25s var(--spring); }
+.plus:active { transform: scale(.9); }
+.burger, .done { transition: transform .25s var(--spring); }
+[data-glass=on] :is(.plus, .burger, .done):active { transform: scale(1.12); }
+.plus i { position: absolute; left: 14px; top: 23px; width: 20px; height: 2.5px; border-radius: 2px; background: var(--on-blue); }
+.plus i + i { transform: rotate(90deg); }
+.burger { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; align-content: center; justify-items: center; gap: 5px; background: var(--card); }
+.burger i, .grip i { display: block; width: 20px; height: 2px; border-radius: 1px; background: var(--ink); }
+.done { min-height: 44px; padding: 0 20px; border-radius: 22px; background: var(--blue); color: var(--on-blue); font-weight: 700; flex: none; }
+#menu {
+  position: fixed; inset: auto; margin: 0; padding: 6px; min-width: 230px; border-radius: 24px; color: var(--ink); background: var(--sheet);
+  transform-origin: calc(100% - 24px) 0; opacity: 0; transform: scale(.6);
+  transition: transform .35s var(--spring), opacity .2s, overlay .35s allow-discrete, display .35s allow-discrete;
+}
+#menu:popover-open { opacity: 1; transform: none; }
+@starting-style { #menu:popover-open { opacity: 0; transform: scale(.6); } }
+#menu button { display: block; width: 100%; min-height: 50px; padding: 0 16px; border-radius: 18px; text-align: left; font-weight: 600; }
+#menu button:active { background: var(--pick); }
+
+/* Modul „Modifică”: cardurile tremură și se trag cu degetul */
+.sec, .card { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#order { position: relative; }
+.paints { margin-top: 36px; }
+.paints h3 { font-size: 16px; margin: 18px 0 8px; }
+.card { position: relative; margin-bottom: 10px; touch-action: none; cursor: grab; }
+.card.drag { z-index: 2; cursor: grabbing; }
+.wiggle {
+  display: flex; align-items: center; gap: 10px; min-height: 66px; padding: 0 6px 0 18px; border-radius: 20px; background: var(--card); font-weight: 600;
+  animation: wiggle .26s ease-in-out infinite alternate; animation-delay: calc(var(--n) * -90ms);
+}
+.card:nth-child(even) .wiggle { animation-direction: alternate-reverse; }
+.wiggle { transition: scale .25s var(--spring), box-shadow .25s; }
+.drag .wiggle { animation: none; scale: 1.03; box-shadow: 0 10px 28px var(--shade); }
+.wiggle small { color: var(--soft); font-weight: 400; font-size: 15px; }
+.grip { width: 44px; height: 48px; display: grid; align-content: center; justify-items: center; gap: 4px; cursor: inherit; }
+.grip i { background: var(--soft); }
+.minus { position: absolute; left: -10px; top: -10px; width: 44px; height: 44px; display: grid; place-items: center; }
+.minus::before { content: ''; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(var(--bg), var(--bg)) center / 12px 2.5px no-repeat var(--soft); }
+@keyframes wiggle { from { transform: rotate(-.55deg); } to { transform: rotate(.55deg); } }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.swatches label { margin: 0; display: grid; place-items: center; min-height: 48px; }
+.swatches input { position: absolute; opacity: 0; }
+.swatches span { width: 42px; height: 42px; border-radius: 13px; }
+.swatches input:checked + span { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Alegerea culorii principale */
+.accents { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.accents span { background: oklch(.49 calc(.2 * var(--c)) var(--h)); border-radius: 50%; }
+input[type=range].hue {
+  appearance: none; -webkit-appearance: none; width: 100%; min-height: 0; height: 28px; padding: 0; border: 0; border-radius: 14px; margin: 6px 0; touch-action: pan-y;
+  background: linear-gradient(90deg in oklch, oklch(.55 .14 135), oklch(.55 .14 200), oklch(.55 .18 263), oklch(.55 .2 315));
+}
+.hue::-webkit-slider-thumb { -webkit-appearance: none; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); border: 4px solid #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .35); }
+.hue::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); border: 4px solid #fff; }
+
+/* Numele caligrafic și deschiderea aplicației */
+.wordmark { display: block; fill: var(--bar-on); overflow: visible; }
+#splash { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--bg); animation: splash-out .35s 3s ease-in forwards; }
+#splash .wordmark { position: relative; width: min(82vw, 360px); animation: splash-grow .35s 3s ease-in forwards; }
+#splash .wordmark path { animation: ink .01s calc(var(--at) + .2s) backwards; }
+.hexes { position: absolute; inset: 0; width: 100%; height: 100%; --line: .16; --full: .06; }
+[data-theme=dark] .hexes { --line: .26; --full: .09; }
+.hexes path { fill: none; stroke: var(--bar-on); stroke-width: 1.2; opacity: var(--line); transform-box: fill-box; transform-origin: center; animation: hex-in .7s calc(var(--n) * 90ms) ease-out backwards, hex-drift 14s ease-in-out infinite alternate; }
+.hexes path:nth-child(even) { animation-direction: normal, alternate-reverse; }
+.hexes .full { fill: var(--bar-on); stroke: none; opacity: var(--full); }
+#splash.live, #splash.live .wordmark { animation: none; }
+#splash i { position: fixed; }
+.landing .hero, .landing .block { visibility: hidden; }
+@keyframes ink { from { visibility: hidden; } }
+@keyframes hex-in { from { opacity: 0; } }
+@keyframes hex-drift { from { transform: translate(-3px, 4px) rotate(-14deg); } to { transform: translate(4px, -5px) rotate(14deg); } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+@keyframes splash-grow { to { transform: scale(1.12); } }
+.welcome { width: 230px; margin: 12px 0 36px; }
+
+/* Animații */
+.enter .bars i { animation: grow .6s .15s var(--smooth) backwards; }
+@keyframes grow { from { transform: scaleY(0); } }
+.block, .row, .primary, .second { transition: transform .25s var(--spring); }
+.block:active { transform: scale(.95); }
+button.row:active { transform: scale(.985); }
+.primary:active, .second:active { transform: scale(.97); }
+
+/* Intrarea unui ecran: conținutul urcă, pătrățelele apar pe rând, barele se umplu. */
+.enter > * { animation: rise .45s var(--smooth) backwards; }
+.enter .block { animation: pop .5s var(--spring) backwards; animation-delay: calc(var(--n) * 60ms + 80ms); }
+.enter .bar i { animation: fill .8s .2s var(--smooth) backwards; }
+.enter.deeper > * { animation-name: from-right; }
+.enter.back-out > * { animation-name: from-left; }
+@keyframes from-right { from { opacity: 0; transform: translateX(46px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-46px); } }
+/* Edit: secțiunea se strânge în cardul ei, iar butoanele apar după ce s-a așezat */
+#tabs { view-transition-name: tabs; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: .48s; animation-timing-function: cubic-bezier(.3, .9, .25, 1); overflow: clip; border-radius: 22px; }
+::view-transition-group(root), ::view-transition-group(tabs) { overflow: visible; border-radius: 0; }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: .32s; height: 100%; object-fit: none; object-position: top left; }
+#order + .second { view-transition-name: add; }
+::view-transition-old(add) { animation-duration: .12s; }
+::view-transition-new(add) { animation-duration: .2s; animation-delay: .3s; animation-fill-mode: both; }
+.morph .minus { animation: pop .35s .42s var(--spring) backwards; }
+.morph .grip { animation: rise .3s .3s var(--smooth) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.82); } }
+@keyframes fill { from { width: 0; } }
+
+/* Ferestrele urcă de jos și coboară la închidere. */
+dialog, dialog::backdrop { transition: transform .42s var(--smooth), opacity .3s, overlay .42s allow-discrete, display .42s allow-discrete; }
+dialog { transform: translateY(105%); }
+dialog[open] { transform: none; }
+dialog::backdrop { opacity: 0; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  dialog[open] { transform: translateY(105%); }
+  dialog[open]::backdrop { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash { display: none; }
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+}
